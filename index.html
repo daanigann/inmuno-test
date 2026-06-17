@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica de examen</title>
+  <meta name="description" content="Practica tests tipo examen con modo libre o temporizado y revision final.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="backdrop backdrop--one"></div>
+  <div class="backdrop backdrop--two"></div>
+
+  <main class="app">
+    <section class="screen screen--home active" id="homeScreen">
+      <div class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">Cuestionarios tipo test</p>
+          <h1>Práctica de examen</h1>
+          <p class="lede">
+            Elige un examen y empieza a responder. Puedes hacerlo con tiempo o a tu ritmo.
+          </p>
+
+          <div class="hero__flow" aria-label="Cómo funciona">
+            <article class="flow-card">
+              <span class="flow-card__step">01</span>
+              <strong>Elige el modo</strong>
+              <p>Práctica libre o examen con tiempo.</p>
+            </article>
+
+            <article class="flow-card">
+              <span class="flow-card__step">02</span>
+              <strong>Elige el test</strong>
+              <p>Casos clínicos o laboratorio.</p>
+            </article>
+
+            <article class="flow-card">
+              <span class="flow-card__step">03</span>
+              <strong>Responde y revisa</strong>
+              <p>Entrega final con corrección clara.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero__panel">
+          <p class="panel__label">Selecciona un examen</p>
+          <p class="panel__intro">Primero elige el modo y luego entra al cuestionario.</p>
+          <div class="mode-switch" role="group" aria-label="Modo de examen">
+            <button class="mode-switch__button is-active" data-mode="practice" type="button">
+              <span>Modo práctica</span>
+              <strong>Sin temporizador</strong>
+            </button>
+
+            <button class="mode-switch__button" data-mode="timed" type="button">
+              <span>Modo examen</span>
+              <strong>Con temporizador</strong>
+            </button>
+          </div>
+
+          <div class="exam-picker">
+            <button class="exam-card" data-exam="clinical" type="button">
+              <span class="exam-card__kicker">Casos clinicos</span>
+              <strong>120 preguntas</strong>
+              <span>Repaso de casos clinicos.</span>
+            </button>
+
+            <button class="exam-card" data-exam="laboratory" type="button">
+              <span class="exam-card__kicker">Laboratorio</span>
+              <strong>20-30 preguntas</strong>
+              <span>Repaso de laboratorio.</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen screen--quiz" id="quizScreen" aria-hidden="true">
+      <header class="quiz-topbar">
+        <div>
+          <p class="eyebrow" id="examTypeLabel">Examen</p>
+          <h2 id="examTitle">Titulo del examen</h2>
+        </div>
+
+        <div class="timer" aria-live="polite">
+          <span class="timer__label" id="timerLabel">Tiempo restante</span>
+          <span class="timer__value" id="timerValue">00:00</span>
+        </div>
+      </header>
+
+      <div class="progress" aria-hidden="true">
+        <div class="progress__bar" id="progressBar"></div>
+      </div>
+
+      <div class="quiz-grid">
+        <article class="question-card">
+          <div class="question-card__meta">
+            <span id="questionCounter">Pregunta 1 de 1</span>
+            <span id="flagState">Sin marcar</span>
+          </div>
+
+          <h3 id="questionText">Pregunta</h3>
+          <p class="question-card__help" id="questionHelp"></p>
+
+          <div class="options" id="optionsList"></div>
+        </article>
+
+        <aside class="side-card">
+          <div class="side-card__section">
+            <h4>Estado</h4>
+            <ul class="status-list">
+              <li><span>Respondidas</span><strong id="answeredCount">0</strong></li>
+              <li><span>Omitidas</span><strong id="unansweredCount">0</strong></li>
+              <li><span>Marcadas</span><strong id="flaggedCount">0</strong></li>
+            </ul>
+          </div>
+
+          <div class="side-card__section">
+            <h4>Resumen rapido</h4>
+            <p id="examSummary">
+              Aqui se muestra el avance de tu examen mientras respondes.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="quiz-actions">
+        <button class="btn btn--ghost" id="backBtn" type="button">Anterior</button>
+        <button class="btn btn--ghost" id="flagBtn" type="button">Marcar pregunta</button>
+        <button class="btn btn--ghost" id="nextBtn" type="button">Siguiente</button>
+        <button class="btn btn--solid" id="finishBtn" type="button">Entregar examen</button>
+        <button class="btn btn--ghost" id="homeBtn" type="button">Volver al inicio</button>
+      </footer>
+    </section>
+
+    <section class="screen screen--results" id="resultsScreen" aria-hidden="true">
+      <div class="results-card">
+        <p class="eyebrow">Resultado final</p>
+        <h2 id="resultTitle">Examen finalizado</h2>
+        <p class="results-card__lede" id="resultSummary">
+          Se mostraran aqui tus aciertos, fallos y preguntas en blanco.
+        </p>
+
+        <div class="results-grid">
+          <article class="result-metric">
+            <span>Aciertos</span>
+            <strong id="resultCorrect">0</strong>
+          </article>
+          <article class="result-metric">
+            <span>Errores</span>
+            <strong id="resultWrong">0</strong>
+          </article>
+          <article class="result-metric">
+            <span>Omitidas</span>
+            <strong id="resultBlank">0</strong>
+          </article>
+          <article class="result-metric">
+            <span>Nota</span>
+            <strong id="resultScore">0%</strong>
+          </article>
+        </div>
+
+        <div class="review-list" id="reviewList"></div>
+
+        <div class="results-actions">
+          <button class="btn btn--solid" id="restartBtn" type="button">Repetir examen</button>
+          <button class="btn btn--ghost" id="menuBtn" type="button">Volver al inicio</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="exam-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
