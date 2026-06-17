@@ -705,6 +705,14 @@ button {
   letter-spacing: 0.04em;
 }
 
+.review-item__tags {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
 .tag {
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
@@ -730,6 +738,12 @@ button {
   color: #111111;
   background: #f0c94f;
   border-color: #f0c94f;
+}
+
+.tag--flagged {
+  color: #ffffff;
+  background: #2f5cff;
+  border-color: #2f5cff;
 }
 
 .review-item p {
@@ -839,6 +853,10 @@ button {
   .review-item__top {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .review-item__tags {
+    justify-content: flex-start;
   }
 
   .option {

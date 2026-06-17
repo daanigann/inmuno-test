@@ -295,12 +295,14 @@ function submitExam(reason) {
     const selectedIndex = state.answers[index];
     const isBlank = selectedIndex === null || selectedIndex === undefined;
     const isCorrect = !isBlank && selectedIndex === question.correctIndex;
+    const isFlagged = state.flagged.has(index);
 
     return {
       question,
       selectedIndex,
       isBlank,
       isCorrect,
+      isFlagged,
     };
   });
 
@@ -338,12 +340,16 @@ function submitExam(reason) {
               : "review-item review-item--bad";
           const tagClass = entry.isCorrect ? "tag tag--good" : entry.isBlank ? "tag tag--warn" : "tag tag--bad";
           const tagText = entry.isCorrect ? "Correcta" : entry.isBlank ? "Sin responder" : "Incorrecta";
+          const flaggedTag = entry.isFlagged ? '<span class="tag tag--flagged">Marcada</span>' : "";
 
           return `
             <article class="${itemClass}">
               <div class="review-item__top">
                 <strong>Pregunta ${index + 1}</strong>
-                <span class="${tagClass}">${tagText}</span>
+                <div class="review-item__tags">
+                  ${flaggedTag}
+                  <span class="${tagClass}">${tagText}</span>
+                </div>
               </div>
               <p>${entry.question.prompt}</p>
               <ul>
