@@ -684,7 +684,7 @@ window.EXAM_DATA = {
           "la activación policlonal de plasmocitos por virus respiratorios",
           "la acción de citocinas como IL-4 e IL-13 producidas por linfocitos Th2 sobre linfocitos B"
         ],
-        "correctIndex": 0
+        "correctIndex": 3
       },
       {
         "prompt": "Casos Clínicos: El uso combinado de tacrolimus, ácido micofenólico y prednisona en trasplantes tiene como objetivo principal:",

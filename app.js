@@ -17,7 +17,12 @@ const fallbackExamCatalog = {
   },
 };
 
-const examCatalog = typeof window !== "undefined" && window.EXAM_DATA ? window.EXAM_DATA : fallbackExamCatalog;
+const baseExamCatalog = typeof window !== "undefined" && window.EXAM_DATA ? window.EXAM_DATA : fallbackExamCatalog;
+const themeExamCatalog = typeof window !== "undefined" && window.THEME_EXAMS ? window.THEME_EXAMS : {};
+const examCatalog = {
+  ...baseExamCatalog,
+  ...themeExamCatalog,
+};
 const letters = ["A", "B", "C", "D"];
 const modeConfig = {
   practice: {
@@ -65,6 +70,7 @@ const ui = {
   resultBlank: document.getElementById("resultBlank"),
   resultScore: document.getElementById("resultScore"),
   reviewList: document.getElementById("reviewList"),
+  themePicker: document.getElementById("themePicker"),
   modeButtons: Array.from(document.querySelectorAll("[data-mode]")),
 };
 
@@ -119,6 +125,26 @@ function applyTimerMode() {
   ui.timerBox.classList.toggle("is-free", !config.hasTimer);
   ui.timerLabel.textContent = config.hasTimer ? "Tiempo restante" : "Modo";
   ui.timerValue.textContent = config.hasTimer ? formatTime(state.remainingSeconds) : config.shortLabel;
+}
+
+function renderThemePicker() {
+  if (!ui.themePicker) return;
+
+  const themeExams = Object.values(examCatalog)
+    .filter((exam) => /^theme-\d+$/.test(exam.key))
+    .sort((first, second) => Number(first.key.split("-")[1]) - Number(second.key.split("-")[1]));
+
+  ui.themePicker.innerHTML = themeExams
+    .map(
+      (exam) => `
+        <button class="exam-card exam-card--theme" data-exam="${exam.key}" type="button">
+          <span class="exam-card__kicker">${exam.typeLabel}</span>
+          <strong>${exam.subtitle}</strong>
+          <span>${exam.title}</span>
+        </button>
+      `,
+    )
+    .join("");
 }
 
 function buildEmptyState(exam) {
@@ -384,9 +410,17 @@ function goHome() {
   showScreen("homeScreen");
 }
 
-document.querySelectorAll("[data-exam]").forEach((button) => {
-  button.addEventListener("click", () => startExam(button.dataset.exam, state.activeMode));
-});
+function handleExamClick(event) {
+  const examButton = event.target.closest("[data-exam]");
+  if (!examButton) return;
+
+  const examKey = examButton.dataset.exam;
+  if (!examCatalog[examKey]) return;
+
+  startExam(examKey, state.activeMode);
+}
+
+document.addEventListener("click", handleExamClick);
 
 ui.modeButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -407,4 +441,5 @@ ui.restartBtn.addEventListener("click", resetAndStartSameExam);
 ui.menuBtn.addEventListener("click", goHome);
 
 setActiveMode("practice");
+renderThemePicker();
 showScreen("homeScreen");

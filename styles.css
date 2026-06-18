@@ -276,6 +276,17 @@ button {
   margin-top: 0.25rem;
 }
 
+.theme-section {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.theme-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
 .mode-switch {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -336,6 +347,19 @@ button {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(248, 248, 248, 0.78));
   color: var(--text);
   text-align: left;
+}
+
+.exam-card--theme {
+  gap: 0.4rem;
+  padding: 1rem 1.05rem;
+}
+
+.exam-card--theme strong {
+  font-size: 1.05rem;
+}
+
+.exam-card--theme span:last-child {
+  font-size: 0.9rem;
 }
 
 .exam-card:hover,
@@ -812,6 +836,10 @@ button {
   }
 
   .mode-switch {
+    grid-template-columns: 1fr;
+  }
+
+  .theme-picker {
     grid-template-columns: 1fr;
   }
 
